@@ -130,7 +130,7 @@
     "glob": "14.0.7",
     "minimatch": "11.0.10",
     "browserslist": "4.29.6",
-    "js-yaml": "5.5.0"
+    "js-yaml": "5.5.1"
   },
   "packageManager": "yarn@1.22.22"
 }
