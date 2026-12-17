@@ -98,6 +98,9 @@ export const Socket = (
       input
     );
 
+    // Id of the request being answered, to report its errors back.
+    let requestId: string | undefined;
+
     try {
       // The authorization confirmation may arrive either as the legacy plain
       // string "authorized" or as a JSON payload that also carries details
@@ -142,6 +145,7 @@ export const Socket = (
         );
       } else {
         const msg = JSON.parse(input);
+        requestId = msg.id;
 
         if (!msg.data) {
           console.error(
@@ -196,7 +200,23 @@ export const Socket = (
         }
       }
     } catch (err) {
-      console.error(err);
+      console.error(
+        `${chalk.yellow("WebSocket:")} ${chalk.red("error handling")} %s`,
+        input,
+        err
+      );
+      // Answer the request with the error (e.g. a Redis ACL refusing a
+      // command), so the dashboard shows it instead of waiting for a timeout.
+      if (requestId) {
+        try {
+          ws.send(
+            JSON.stringify({ id: requestId, err: errorMessage(err) }),
+            startTime
+          );
+        } catch (sendErr) {
+          console.error(sendErr);
+        }
+      }
     }
   };
 
@@ -287,6 +307,13 @@ export const Socket = (
     ws.send(response, startTime);
   }
 };
+
+function errorMessage(err: unknown): string {
+  if (err instanceof Error) {
+    return err.message || err.name;
+  }
+  return String(err);
+}
 
 function isRedisInstance(connection: Connection): connection is RedisConnection {
   return connection instanceof Redis || connection instanceof Cluster;
