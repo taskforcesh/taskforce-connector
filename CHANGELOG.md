@@ -1,3 +1,9 @@
+## [1.40.1](https://github.com/taskforcesh/taskforce-connector/compare/v1.40.0...v1.40.1) (2026-12-16)
+
+### Bug Fixes
+
+* **deps:** remediate Vanta vulnerabilities ([#265](https://github.com/taskforcesh/taskforce-connector/issues/265)) ([fa268e7](https://github.com/taskforcesh/taskforce-connector/commit/fa268e7b8556c46001f519c2d215baef3cd8506f)), references [#263](https://github.com/taskforcesh/taskforce-connector/issues/263) [#264](https://github.com/taskforcesh/taskforce-connector/issues/264)
+
 # [1.40.0](https://github.com/taskforcesh/taskforce-connector/compare/v1.39.1...v1.40.0) (2026-10-07)
 
 
