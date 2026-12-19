@@ -3419,10 +3419,10 @@ mimic-fn@^4.0.0:
   resolved "https://registry.yarnpkg.com/mimic-fn/-/mimic-fn-4.0.0.tgz#60a90550d5cb0b239cca65d893b1a53b29871ecc"
   integrity sha512-vqiC06CuhBTUdZH+RYl8sFrL096vA45Ok5ISO6sE/Mr1jRbGH4Csnhi8f3wKVl7x8mO4Au7Ir9D3Oyv1VYMFJw==
 
-minimatch@11.0.18, minimatch@^10.0.3, minimatch@^10.2.2, minimatch@^10.2.5, minimatch@^11.0.2, minimatch@^11.0.8, minimatch@^11.0.9:
-  version "11.0.18"
-  resolved "https://registry.yarnpkg.com/minimatch/-/minimatch-11.0.18.tgz#1cb55c25e3d73f05f03852b4b582eeca54679033"
-  integrity sha512-sL8R+gWZvASkF/qbV/71se5RXpyx5SkNvOZbJUVQX5fHHVnuMKJ5nm3l+pAyr+nlaYuKdRJLikWQDD4w324DvA==
+minimatch@11.0.19, minimatch@^10.0.3, minimatch@^10.2.2, minimatch@^10.2.5, minimatch@^11.0.2, minimatch@^11.0.8, minimatch@^11.0.9:
+  version "11.0.19"
+  resolved "https://registry.yarnpkg.com/minimatch/-/minimatch-11.0.19.tgz#6b3ea411288e14e0485f7eed50ac8356f0b1cc40"
+  integrity sha512-k74Kq8GIMPEh/ygepGxIYNv/AMT1lf98ckFRB9HnSAkGdEjyXih2Y+kb/jGLU8myZtadZa2ldDunKROH4rEn6Q==
   dependencies:
     "@isaacs/nonrecursive-glob-match" "^1.1.8"
     brace-expansion "^5.0.12"
