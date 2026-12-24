@@ -131,7 +131,7 @@
     "minimatch": "11.0.22",
     "browserslist": "4.30.0",
     "js-yaml": "5.6.1",
-    "tar": "8.1.12",
+    "tar": "8.2.0",
     "cross-spawn": "7.1.2",
     "**/bullmq-v5/semver": "7.8.6",
     "**/bullmq-v6/semver": "7.8.6",
