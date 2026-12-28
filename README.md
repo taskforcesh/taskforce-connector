@@ -99,6 +99,46 @@ If your redis cluster still cannot connect due to failing certificate validation
 NODE_TLS_REJECT_UNAUTHORIZED="0"
 ```
 
+## Docker
+
+Pull the published image instead of building this repository. `latest` is the released version of this package. The same release is also tagged with that version, for example `ghcr.io/taskforcesh/taskforce-connector:1.40.1`. The image provides `linux/amd64` and `linux/arm64`.
+
+```bash
+docker pull ghcr.io/taskforcesh/taskforce-connector:latest
+```
+
+Run it next to Redis. The image starts `pm2-runtime taskforce` and turns three variables into arguments:
+
+| Env | Argument |
+| --- | --- |
+| `TASKFORCE_CONNECTION` | `-n` |
+| `TASKFORCE_TEAM` | `--team` |
+| `REDIS_USE_TLS=1` | `--tls` |
+
+`TASKFORCE_TOKEN`, `REDIS_HOST`, `REDIS_PORT`, `REDIS_PASSWD` and the other variables listed above are read by the connector. The same applies to a PostgreSQL backend (`PG_HOST`, `PG_DATABASE`, `PG_USER`, …).
+
+```bash
+docker run --rm \
+  -e TASKFORCE_TOKEN=2cfe6a1b-5f0e-466f-99ad-12f51bea79a7 \
+  -e TASKFORCE_CONNECTION="transcoder connection" \
+  -e TASKFORCE_TEAM="my awesome team" \
+  -e REDIS_HOST=redis \
+  -e REDIS_PORT=6379 \
+  -e REDIS_PASSWD=secret \
+  -e REDIS_USE_TLS=1 \
+  ghcr.io/taskforcesh/taskforce-connector:latest
+```
+
+There is no environment variable for the Redis logical database, so the image keeps the default `0`. Override the command to pass `-d` or any other flag:
+
+```bash
+docker run --rm \
+  -e TASKFORCE_TOKEN \
+  -e REDIS_HOST=redis \
+  ghcr.io/taskforcesh/taskforce-connector:latest \
+  pm2-runtime taskforce -- -n "transcoder connection" --team "my awesome team" -d 1 --tls
+```
+
 ## Secured TLS Connections
 
 Services that support TLS can also be used using the connector, use the `--tls` flag. Note that some services such as Heroku expects the port number to be "one more" than the normal unencrypted port [read more](https://devcenter.heroku.com/articles/securing-heroku-redis).
