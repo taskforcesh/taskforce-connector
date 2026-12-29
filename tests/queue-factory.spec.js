@@ -137,4 +137,27 @@ describe("queue auto discovery", () => {
 
     consoleSpy.mockRestore();
   });
+
+  it.each([
+    ["bull", "bull", 0],
+    ["bullmq-v3", "bullmq", 3],
+    ["bullmq-v4", "bullmq", 4],
+  ])("skips queue when optional %s is missing", (pkg, type, majorVersion) => {
+    const consoleSpy = jest.spyOn(console, "error").mockImplementation(() => {});
+    jest.isolateModules(() => {
+      jest.doMock(pkg, () => {
+        throw Object.assign(new Error(`Cannot find module '${pkg}'`), {
+          code: "MODULE_NOT_FOUND",
+        });
+      });
+      const { createQueue: loadQueue } = require("../dist/queue-factory");
+      expect(
+        loadQueue({ name: "emails", prefix: "bull", type, majorVersion }, undefined, {
+          redisClient: {},
+        })
+      ).toBeUndefined();
+    });
+    expect(consoleSpy).toHaveBeenCalledWith(expect.stringContaining(pkg));
+    consoleSpy.mockRestore();
+  });
 });

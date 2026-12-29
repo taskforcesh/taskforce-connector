@@ -2,7 +2,7 @@ import { Redis, Cluster, RedisOptions } from "ioredis";
 
 import { QueueType, getQueueType, redisOptsFromUrl } from "./utils";
 import { Queue } from "bullmq";
-import * as Bull from "bull";
+import type * as Bull from "bull";
 import { BullMQResponders, BullResponders } from "./responders";
 import { Responders } from "./interfaces/responders";
 import { Integration } from "./interfaces/integration";
@@ -313,6 +313,33 @@ export async function execRedisCommand(
   return result;
 }
 
+type BullQueueConstructor = new (
+  queueName: string,
+  opts?: Bull.QueueOptions
+) => Bull.Queue;
+
+type QueueResult = { queue: Bull.Queue | Queue; responders: Responders };
+
+function loadOptionalQueue(
+  queueName: string,
+  pkg: string,
+  loader: () => QueueResult
+): QueueResult | undefined {
+  try {
+    return loader();
+  } catch (err) {
+    const e = err as NodeJS.ErrnoException | undefined;
+    if (e?.code === "MODULE_NOT_FOUND" && e.message?.includes(`'${pkg}'`)) {
+      console.error(
+        chalk.red("ERROR:") +
+          ` Queue "${queueName}" requires optional dependency "${pkg}". Reinstall without --omit=optional / --ignore-optional to enable it.`
+      );
+      return undefined;
+    }
+    throw err;
+  }
+}
+
 export function createQueue(
   foundQueue: FoundQueue,
   redisOpts: RedisOptions | undefined,
@@ -323,7 +350,7 @@ export function createQueue(
     };
     redisClient?: RedisConnection;
   } = {}
-): { queue: Bull.Queue | Queue; responders: Responders } {
+): QueueResult | undefined {
   const { nodes, integrations, redisClient } = opts;
   const createClient = function (type: "client" /*, redisOpts */) {
     switch (type) {
@@ -355,13 +382,21 @@ export function createQueue(
             responders: BullMQResponders,
           };
         case 3:
-          const { createQueue } = require("./queue-factory/bullmqv3-factory");
-          return createQueue(foundQueue.name, foundQueue.prefix, connection);
+          return loadOptionalQueue(foundQueue.name, "bullmq-v3", () =>
+            require("./queue-factory/bullmqv3-factory").createQueue(
+              foundQueue.name,
+              foundQueue.prefix,
+              connection
+            )
+          );
         case 4:
-          const {
-            createQueue: createQueueV4,
-          } = require("./queue-factory/bullmqv4-factory");
-          return createQueueV4(foundQueue.name, foundQueue.prefix, connection);
+          return loadOptionalQueue(foundQueue.name, "bullmq-v4", () =>
+            require("./queue-factory/bullmqv4-factory").createQueue(
+              foundQueue.name,
+              foundQueue.prefix,
+              connection
+            )
+          );
         case 5:
           const {
             createQueue: createQueueV5,
@@ -377,22 +412,25 @@ export function createQueue(
             chalk.red(`ERROR:`) +
               `Unexpected major version: ${foundQueue.majorVersion} for queue ${foundQueue.name}`
           );
-          return undefined as any;
+          return undefined;
       }
 
     case "bull":
-      return {
-        queue: new (<any>Bull)(foundQueue.name, {
-          createClient,
-          prefix: foundQueue.prefix,
-        }),
-        responders: BullResponders,
-      };
+      return loadOptionalQueue(foundQueue.name, "bull", () => {
+        const BullConstructor = require("bull") as BullQueueConstructor;
+        return {
+          queue: new BullConstructor(foundQueue.name, {
+            createClient,
+            prefix: foundQueue.prefix,
+          }),
+          responders: BullResponders,
+        };
+      });
     default:
       console.error(
         chalk.red(`ERROR:`) +
           `Unexpected queue type: ${foundQueue.type} for queue ${foundQueue.name}`
       );
   }
-  return undefined as any;
+  return undefined;
 }

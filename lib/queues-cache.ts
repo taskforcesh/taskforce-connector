@@ -1,4 +1,4 @@
-import * as Bull from "bull";
+import type * as Bull from "bull";
 import { Queue } from "bullmq";
 import { RedisOptions } from "ioredis";
 import { keyBy } from "lodash";
