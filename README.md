@@ -2,7 +2,7 @@
 
 This small service allows you to connect queues to [Taskforce](https://taskforce.sh) acting as a proxy between your queues and the UI. It is useful for connecting local development queues as well as production grade queues without the need of sharing passwords or establishing SSH tunnels.
 
-Currently the connector supports [Bull](https://github.com/optimalbits/bull) and [BullMQ](https://github.com/taskforcesh/bullmq) queues.
+Currently the connector supports [Bull](https://github.com/optimalbits/bull) and [BullMQ™](https://github.com/taskforcesh/bullmq) queues.
 
 The connector is designed to be lightweight and using a minimal set of resources from the local queues.
 
@@ -191,3 +191,7 @@ const taskforceConnection = Connect(
   "wss://mybackend.domain"
 );
 ```
+
+## Trademark
+
+BullMQ™ is a trademark of Taskforce.sh Inc., registered in the United States. Reg. U.S. Pat. & Tm. Off.
