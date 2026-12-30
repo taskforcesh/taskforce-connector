@@ -1885,16 +1885,16 @@ bull@*, bull@^4.16.5:
     semver "7.8.0"
     tslib "2.8.1"
 
-"bullmq-v6@npm:bullmq@^6.0.9":
-  version "6.0.9"
-  resolved "https://registry.npmjs.org/bullmq/-/bullmq-6.0.9.tgz"
-  integrity sha512-l7kNlirauwdZrqsViO6owHUAhSSN/aCDkrUwZQ2futIItlbJGAxgU+6IOQtTl5Re39GZJEPU6jelGuY1gQD28w==
+"bullmq-v6@npm:bullmq@^6.3.5":
+  version "6.9.9"
+  resolved "https://registry.yarnpkg.com/bullmq/-/bullmq-6.9.9.tgz#4d8734c121c383141d52293d4277fe0f0055d946"
+  integrity sha512-XRiGhQOdoTu0QW2ISqfdaCTSkAaGHLrut2ZQpoxFdKHO1zs9ahciN5W8yO2d6gUGlxycTi0ysV+2KzqpQp0ydA==
   dependencies:
-    cron-parser "5.7.0"
-    msgpackr "2.0.5"
+    cron-parser "5.11.0"
+    msgpackr "2.1.4"
     node-abort-controller "3.1.1"
-    semver "7.8.5"
-    tslib "2.8.1"
+    semver "7.8.6"
+    tslib "2.9.1"
 
 bullmq@^5.77.7:
   version "5.81.6"
@@ -2113,10 +2113,10 @@ cron-parser@4.9.0, cron-parser@^4.6.0, cron-parser@^4.9.0:
   dependencies:
     luxon "^3.2.1"
 
-cron-parser@5.7.0:
-  version "5.7.0"
-  resolved "https://registry.npmjs.org/cron-parser/-/cron-parser-5.7.0.tgz"
-  integrity sha512-iSpDHpwwW/GhIg4JVODYlWUEpMNSimaHvqOhHpOz1W+Y97z1lL1nf+dpcF17cNwFRpTtKN9devgi1fxflp3Phw==
+cron-parser@5.11.0:
+  version "5.11.0"
+  resolved "https://registry.yarnpkg.com/cron-parser/-/cron-parser-5.11.0.tgz#4dfa54671a71aa3078c0c8c73d5750f2046c5761"
+  integrity sha512-xdyeE3iQWwgRPaS3DJfVD/ZJ5doAdR6xZ8nSXxwWhfupKAUJ32kJKSYGycYl7BWNWoZUXsXKnizs/GcR2DkHyA==
   dependencies:
     luxon "^3.7.2"
 
@@ -3500,7 +3500,7 @@ msgpackr-extract@^3.0.2:
     "@msgpackr-extract/msgpackr-extract-linux-x64" "3.0.4"
     "@msgpackr-extract/msgpackr-extract-win32-x64" "3.0.4"
 
-msgpackr-extract@^3.0.4:
+msgpackr-extract@^3.0.4, msgpackr-extract@^3.0.6:
   version "3.0.7"
   resolved "https://registry.yarnpkg.com/msgpackr-extract/-/msgpackr-extract-3.0.7.tgz#14e98b011ec2baf15f572aee3fb5b4a08f668729"
   integrity sha512-/dOQboWnkR1cjm88XyH/cGSivECGgyQu3814+bNUAq5wACQC8Ya/CViB9WApvWJ5Hya/JJQQmUeBFOZj8MLjGA==
@@ -3527,6 +3527,13 @@ msgpackr@2.0.5:
   integrity sha512-cef05H/dSYpLpqp3sj/qyZh5vhUYCalnaLO7j1yOmpsR0y/XwLVtK7r5gn+U/F7CTEfMowcGhlUQJDLcLf7jcA==
   optionalDependencies:
     msgpackr-extract "^3.0.4"
+
+msgpackr@2.1.4:
+  version "2.1.4"
+  resolved "https://registry.yarnpkg.com/msgpackr/-/msgpackr-2.1.4.tgz#6cef448167a2c2d5ae6ad63ba85ada522b84fb71"
+  integrity sha512-TvP18sX5U3MXoHHSUZen/FagaNTEJObyb8OlnJcNbqN6Ux/oCwYJrHhCOzi31bItyW/Efz1IDnRDKQ23j4ZuvA==
+  optionalDependencies:
+    msgpackr-extract "^3.0.6"
 
 msgpackr@^1.11.2, msgpackr@^1.6.2:
   version "1.11.12"
@@ -4511,6 +4518,11 @@ tslib@2.8.1, tslib@^2.0.0, tslib@^2.4.0:
   version "2.8.1"
   resolved "https://registry.npmjs.org/tslib/-/tslib-2.8.1.tgz"
   integrity sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==
+
+tslib@2.9.1:
+  version "2.9.1"
+  resolved "https://registry.yarnpkg.com/tslib/-/tslib-2.9.1.tgz#8986213ba2f17f38ba39a7c43d0e565a9134ff5f"
+  integrity sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==
 
 tuf-js@^6.0.3:
   version "6.0.3"
