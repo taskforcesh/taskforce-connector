@@ -1,4 +1,4 @@
-import * as Bull from "bull";
+import type * as Bull from "bull";
 
 import { respond } from "./respond";
 import { WebSocketClient } from "../ws-autoreconnect";

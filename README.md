@@ -21,6 +21,9 @@ Using npm:
 npm install -g taskforce-connector
 ```
 
+The legacy `bull`, `bullmq-v3`, and `bullmq-v4` adapters are `optionalDependencies`.
+Users on BullMQ v5+ who do not need those adapters can skip them with `npm install -g --omit=optional taskforce-connector` or `yarn global add --ignore-optional taskforce-connector`.
+
 ## Usage
 
 Call the tool and get a help on the options:

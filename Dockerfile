@@ -2,7 +2,7 @@ FROM node:20-alpine
 
 RUN apk --no-cache add curl
 
-RUN yarn global add --ignore-optional taskforce-connector pm2@5.2.0 && yarn cache clean
+RUN yarn global add taskforce-connector && yarn global add --ignore-optional pm2@5.2.0 && yarn cache clean
 
 CMD pm2-runtime taskforce -- -n "${TASKFORCE_CONNECTION}" --team "${TASKFORCE_TEAM}" `([ "$REDIS_USE_TLS" == "1" ] && echo --tls)`
 
