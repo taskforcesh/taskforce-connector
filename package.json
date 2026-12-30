@@ -22,7 +22,7 @@
     "bullmq-v3": "npm:bullmq@^3.16.2",
     "bullmq-v4": "npm:bullmq@^4.18.2",
     "bullmq-v5": "npm:bullmq@^5.47.0",
-    "bullmq-v6": "npm:bullmq@^6.0.9",
+    "bullmq-v6": "npm:bullmq@^6.3.5",
     "chalk": "^4.1.0",
     "commander": "^12.1.0",
     "ioredis": "^5.4.1",
@@ -135,8 +135,7 @@
     "cross-spawn": "7.1.2",
     "**/bullmq-v5/semver": "7.8.6",
     "**/bullmq-v6/semver": "7.8.6",
-    "**/bullmq/semver": "7.8.6",
-    "**/bullmq-v6/cron-parser": "5.11.0"
+    "**/bullmq/semver": "7.8.6"
   },
   "packageManager": "yarn@1.22.22"
 }
