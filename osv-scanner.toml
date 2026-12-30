@@ -5,3 +5,13 @@
 id = "GHSA-gcqx-w48m-w2h4"
 ignoreUntil = 2026-12-31T00:00:00Z
 reason = "deepmerge 4.3.1 has no patched npm release. It is only pulled in by Jest for development-time test configuration and is not shipped (only dist/ is published). Revisit when an upstream fix is available."
+
+[[IgnoredVulns]]
+id = "GHSA-r9w7-75q6-r884"
+ignoreUntil = 2027-03-31T00:00:00Z
+reason = "cron-parser unbounded memory allocation (CVSS 5.3). bullmq-v6 uses the patched 5.x. No patched 4.x release exists, and bull 4 and bullmq 3/4/5 need the parseExpression API that cron-parser 5 removed. The connector only gets cron expressions from the authenticated Taskforce backend, which limits their length. Reassess when bull / bullmq 5 use a patched parser."
+
+[[IgnoredVulns]]
+id = "GHSA-fc4x-77cm-c82f"
+ignoreUntil = 2027-03-31T00:00:00Z
+reason = "promzard code injection through context property names (CVSS 8.1). No patched release is available. Development only: @semantic-release/npm -> npm -> init-package-json, which npm uses for `npm init`, not for publishing. It is not a dependency of the published package. Reassess when promzard has a fix."
